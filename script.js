@@ -41,3 +41,27 @@ themeToggle.addEventListener("click", function () {
     localStorage.setItem("theme", "dark");
   }
 });
+const revealElements = document.querySelectorAll(
+  "main section h2, .timeline-item, .skill-card, .project-card, .contact-form",
+);
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+    },
+  );
+
+  revealElements.forEach(function (element) {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}

@@ -7,6 +7,7 @@
   --border-radius: 10px;
   --muted-color: #a8b3d1;
   --button-text-color: #0b1020;
+  --timeline-dot-color: #ffffff;
 }
 body.light-mode {
   --text-color: #0f172a;
@@ -18,6 +19,7 @@ body.light-mode {
   --button-text-color: #ffffff;
   --gradient-start: #6d28d9;
   --gradient-end: #1d4ed8;
+  --timeline-dot-color: #6d28d9;
 }
 body {
   margin: 0;
@@ -235,7 +237,13 @@ section h2 {
   }
 }
 .timeline {
-  border-left: 2px solid var(--border-color);
+  border-left: 2px solid;
+  border-image: linear-gradient(
+      to bottom,
+      var(--gradient-start),
+      var(--gradient-end)
+    )
+    1;
   padding-left: 30px;
   margin-top: 30px;
 }
@@ -243,20 +251,29 @@ section h2 {
 .timeline-item {
   position: relative;
   background-color: var(--surface-color);
+  background-image: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.08),
+    transparent
+  );
   padding: 25px;
   margin-bottom: 25px;
-  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
 }
 
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -38px;
-  top: 30px;
-  width: 14px;
-  height: 14px;
-  background-color: var(--accent-color);
+  left: -31px;
+  top: 37px;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--timeline-dot-color);
   border-radius: 50%;
+  box-shadow: 0 0 15px var(--accent-color);
+  z-index: 2;
 }
 
 .timeline-date {
@@ -394,4 +411,36 @@ section h2 {
   font-size: 18px;
   line-height: 1.8;
   color: var(--text-color);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+.timeline-item.reveal {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.timeline-item:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
 }
