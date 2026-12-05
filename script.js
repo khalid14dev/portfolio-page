@@ -19,22 +19,25 @@ contactForm.addEventListener("submit", function (event) {
 });
 const themeToggle = document.getElementById("theme-toggle");
 
-if (localStorage.getItem("theme") === "dark") {
-  document.body.classList.add("dark-mode");
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light-mode");
+  themeToggle.textContent = "☾";
+  themeToggle.setAttribute("aria-label", "Dark Mode aktivieren");
+} else {
   themeToggle.textContent = "☀";
   themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
 }
 
 themeToggle.addEventListener("click", function () {
-  document.body.classList.toggle("dark-mode");
+  document.body.classList.toggle("light-mode");
 
-  if (document.body.classList.contains("dark-mode")) {
-    themeToggle.textContent = "☀";
-    themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
-    localStorage.setItem("theme", "dark");
-  } else {
+  if (document.body.classList.contains("light-mode")) {
     themeToggle.textContent = "☾";
     themeToggle.setAttribute("aria-label", "Dark Mode aktivieren");
     localStorage.setItem("theme", "light");
+  } else {
+    themeToggle.textContent = "☀";
+    themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
+    localStorage.setItem("theme", "dark");
   }
 });
