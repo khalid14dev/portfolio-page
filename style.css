@@ -196,3 +196,53 @@ section h2 {
     height: auto;
   }
 }
+.timeline {
+  border-left: 2px solid var(--border-color);
+  padding-left: 30px;
+  margin-top: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  background-color: var(--surface-color);
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: var(--border-radius);
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 30px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  font-size: 14px;
+  font-weight: bold;
+  color: #666;
+}
+.timeline-item details {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+.timeline-item summary {
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.timeline-item summary:hover {
+  opacity: 0.6;
+}
+
+.timeline-item li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
