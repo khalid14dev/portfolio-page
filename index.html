@@ -82,8 +82,10 @@
     </header>
 
     <main>
+      <!-- Über mich -->
       <section id="ueber-mich">
         <h2>Über mich</h2>
+
         <p>
           Ich studiere Wirtschaftsinformatik und interessiere mich besonders für
           künstliche Intelligenz und die Verbindung zwischen Business und
@@ -91,6 +93,7 @@
         </p>
       </section>
 
+      <!-- Werdegang -->
       <section id="erfahrung">
         <h2>Mein Werdegang</h2>
         <p>Berufliche Erfahrung und akademische Entwicklung.</p>
@@ -166,6 +169,7 @@
         </div>
       </section>
 
+      <!-- Skills -->
       <section id="skills">
         <h2>Skills</h2>
 
@@ -208,6 +212,7 @@
         </div>
       </section>
 
+      <!-- Projekte -->
       <section id="projekte">
         <h2>Projekte</h2>
 
@@ -230,7 +235,8 @@
             <p>
               Meine persönliche Website mit modernem Design, responsivem Layout
               und interaktiven Funktionen. Entwickelt im Rahmen des Moduls Web
-              Engineering an der Berner Fachhochschule.
+              Engineering an der Berner Fachhochschule unter Einsatz von
+              KI-gestützten Entwicklungswerkzeugen.
             </p>
 
             <div class="project-tags">
@@ -260,39 +266,109 @@
         </article>
       </section>
 
+      <!-- Kontaktbereich -->
       <section id="kontakt">
-        <h2>Kontakt</h2>
+        <p class="contact-label">05 / GET IN TOUCH</p>
 
-        <p>
+        <h2 class="contact-heading">Lass uns etwas bewegen<span>.</span></h2>
+
+        <p class="contact-description">
           Du hast Fragen, interessante Projektideen oder möchtest dich mit mir
           austauschen? Ich freue mich auf deine Nachricht.
         </p>
 
         <form id="contact-form" class="contact-form">
+          <div class="contact-form-header">
+            <div class="contact-icon" aria-hidden="true">✉</div>
+            <h3>Schreib mir eine Nachricht</h3>
+          </div>
+
           <div class="form-group">
             <label for="name">Dein Name</label>
-            <input type="text" id="name" name="name" required />
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Max Muster"
+              autocomplete="name"
+              required
+            />
           </div>
 
           <div class="form-group">
             <label for="email">Deine E-Mail-Adresse</label>
-            <input type="email" id="email" name="email" required />
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="max@beispiel.ch"
+              autocomplete="email"
+              required
+            />
           </div>
 
           <div class="form-group">
             <label for="message">Deine Nachricht</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Erzähl mir von deiner Idee ..."
+              required
+            ></textarea>
           </div>
 
-          <button type="submit" class="primary-button">E-Mail öffnen</button>
-        </form>
+          <button type="submit" class="primary-button">
+            E-Mail öffnen <span aria-hidden="true">↗</span>
+          </button>
 
-        <p class="contact-note">Versand über dein E-Mail-Programm.</p>
+          <p class="contact-note">Versand über dein E-Mail-Programm.</p>
+        </form>
       </section>
     </main>
 
-    <footer>
-      <p>© Jahnghir Khalid</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo" aria-label="Zur Startseite">
+            JK<span>.</span>
+          </a>
+
+          <h3>Jahnghir Khalid</h3>
+
+          <p>Digital Business &amp; AI</p>
+          <p>Berner Fachhochschule</p>
+        </div>
+
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/jahnghir-khalid-5183b61b7"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+
+          <a
+            href="https://github.com/khalid14dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+
+          <a href="#" class="back-to-top" aria-label="Zurück nach oben"> ↑ </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Portfolio-Projekt · Web Engineering 2026</p>
+        <p>Entwickelt mit Unterstützung von ChatGPT.</p>
+      </div>
     </footer>
 
     <script src="script.js"></script>
