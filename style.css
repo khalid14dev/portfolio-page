@@ -50,14 +50,43 @@ header img {
   border-radius: 50%;
   margin: 20px auto 0;
 }
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: inherit;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-button,
 .linkedin-button {
   display: inline-block;
-  margin-top: 20px;
-  padding: 10px 18px;
+  padding: 14px 22px;
+  border: 1px solid var(--accent-color);
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+.primary-button:hover {
+  opacity: 0.85;
+  transform: translateY(-3px);
+}
+
+.linkedin-button:hover {
   background-color: var(--accent-color);
   color: white;
-  text-decoration: none;
-  border-radius: var(--border-radius);
+  transform: translateY(-3px);
+}
+
+.primary-button {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.linkedin-button {
+  background-color: transparent;
+  color: var(--text-color);
 }
 main {
   max-width: 900px;
@@ -124,4 +153,46 @@ section h2 {
 .skill-card:hover,
 .project-card:hover {
   transform: translateY(-4px);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.hero-content {
+  flex: 1;
+  text-align: left;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 16px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px 0;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-image img {
+    max-width: 300px;
+    height: auto;
+  }
 }
