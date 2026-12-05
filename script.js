@@ -17,3 +17,24 @@ contactForm.addEventListener("submit", function (event) {
     "&body=" +
     encodeURIComponent(body);
 });
+const themeToggle = document.getElementById("theme-toggle");
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  themeToggle.textContent = "☀";
+  themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
+}
+
+themeToggle.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    themeToggle.textContent = "☀";
+    themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
+    localStorage.setItem("theme", "dark");
+  } else {
+    themeToggle.textContent = "☾";
+    themeToggle.setAttribute("aria-label", "Dark Mode aktivieren");
+    localStorage.setItem("theme", "light");
+  }
+});
