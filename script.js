@@ -1,3 +1,7 @@
+// ========================================
+// 1. KONTAKTFORMULAR
+// ========================================
+
 const contactForm = document.getElementById("contact-form");
 
 contactForm.addEventListener("submit", function (event) {
@@ -17,30 +21,50 @@ contactForm.addEventListener("submit", function (event) {
     "&body=" +
     encodeURIComponent(body);
 });
+
+// ========================================
+// 2. LIGHT UND DARK MODE
+// ========================================
+
 const themeToggle = document.getElementById("theme-toggle");
 
-if (localStorage.getItem("theme") === "light") {
-  document.body.classList.add("light-mode");
-  themeToggle.textContent = "☾";
-  themeToggle.setAttribute("aria-label", "Dark Mode aktivieren");
-} else {
-  themeToggle.textContent = "☀";
-  themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
+function applyTheme(light) {
+  document.body.classList.toggle("light-mode", light);
+
+  themeToggle.textContent = light ? "☾" : "☀";
+
+  themeToggle.setAttribute(
+    "aria-label",
+    light ? "Dark Mode aktivieren" : "Light Mode aktivieren",
+  );
 }
 
-themeToggle.addEventListener("click", function () {
-  document.body.classList.toggle("light-mode");
+try {
+  applyTheme(localStorage.getItem("theme") === "light");
+} catch (error) {
+  applyTheme(false);
+}
 
-  if (document.body.classList.contains("light-mode")) {
-    themeToggle.textContent = "☾";
-    themeToggle.setAttribute("aria-label", "Dark Mode aktivieren");
-    localStorage.setItem("theme", "light");
-  } else {
-    themeToggle.textContent = "☀";
-    themeToggle.setAttribute("aria-label", "Light Mode aktivieren");
-    localStorage.setItem("theme", "dark");
+themeToggle.addEventListener("click", function (event) {
+  const light = !document.body.classList.contains("light-mode");
+
+  applyTheme(light);
+
+  try {
+    localStorage.setItem("theme", light ? "light" : "dark");
+  } catch (error) {
+    // Moduswechsel funktioniert auch ohne Browserspeicher.
+  }
+
+  if (event.detail > 0) {
+    themeToggle.blur();
   }
 });
+
+// ========================================
+// 3. SCROLL-REVEAL-ANIMATIONEN
+// ========================================
+
 const revealElements = document.querySelectorAll(
   "main section h2, .timeline-item, .skill-card, .project-card, .contact-form",
 );
@@ -65,3 +89,154 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(element);
   });
 }
+
+// ========================================
+// 4. DYNAMISCHE NAVIGATION
+// ========================================
+
+const navbar = document.querySelector(".navbar");
+
+let lastScrollPosition = window.scrollY;
+
+window.addEventListener(
+  "scroll",
+  function () {
+    const currentScrollPosition = Math.max(0, window.scrollY);
+
+    if (
+      currentScrollPosition <= 100 ||
+      navbar.classList.contains("menu-open")
+    ) {
+      navbar.classList.remove("nav-hidden");
+      lastScrollPosition = currentScrollPosition;
+      return;
+    }
+
+    if (Math.abs(currentScrollPosition - lastScrollPosition) < 8) {
+      return;
+    }
+
+    navbar.classList.toggle(
+      "nav-hidden",
+      currentScrollPosition > lastScrollPosition,
+    );
+
+    lastScrollPosition = currentScrollPosition;
+  },
+  { passive: true },
+);
+
+// ========================================
+// 5. SCROLLSPY
+// ========================================
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+function updateActiveLink() {
+  let currentSection = "";
+
+  sections.forEach(function (section) {
+    const sectionTop = section.getBoundingClientRect().top;
+
+    if (sectionTop <= 150) {
+      currentSection = section.id;
+    }
+  });
+
+  if (
+    window.scrollY > 100 &&
+    window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2 &&
+    sections.length
+  ) {
+    currentSection = sections[sections.length - 1].id;
+  }
+
+  navLinks.forEach(function (link) {
+    const isActive = link.getAttribute("href") === "#" + currentSection;
+
+    link.classList.toggle("active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+window.addEventListener("scroll", updateActiveLink, {
+  passive: true,
+});
+
+window.addEventListener("resize", updateActiveLink);
+
+updateActiveLink();
+
+// ========================================
+// 6. HAMBURGER-MENÜ FÜR SMARTPHONES
+// ========================================
+
+const menuToggle = document.getElementById("menu-toggle");
+
+const mobileLayout = window.matchMedia("(max-width: 768px)");
+
+function setMenu(open) {
+  navbar.classList.toggle("menu-open", open);
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "Menü schliessen" : "Menü öffnen",
+  );
+
+  menuToggle.textContent = open ? "×" : "☰";
+
+  if (open) {
+    navbar.classList.remove("nav-hidden");
+  }
+}
+
+menuToggle.addEventListener("click", function (event) {
+  setMenu(!navbar.classList.contains("menu-open"));
+
+  if (event.detail > 0) {
+    menuToggle.blur();
+  }
+});
+
+navbar.querySelectorAll("a").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    const wasOpen = navbar.classList.contains("menu-open");
+
+    setMenu(false);
+
+    if (event.detail > 0) {
+      link.blur();
+    } else if (wasOpen) {
+      menuToggle.focus();
+    }
+  });
+});
+
+document.addEventListener("click", function (event) {
+  if (
+    navbar.classList.contains("menu-open") &&
+    !navbar.contains(event.target)
+  ) {
+    setMenu(false);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && navbar.classList.contains("menu-open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+mobileLayout.addEventListener("change", function () {
+  setMenu(false);
+});

@@ -2,26 +2,47 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio | Jahnghir Khalid</title>
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <header>
-      <nav>
-        <a href="#ueber-mich">Über mich</a>
-        <a href="#erfahrung">Erfahrung</a>
-        <a href="#skills">Skills</a>
-        <a href="#projekte">Projekte</a>
-        <a href="#kontakt">Kontakt</a>
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          aria-label="Light Mode aktivieren"
-        >
-          ☀
-        </button>
+      <nav class="navbar" aria-label="Hauptnavigation">
+        <a href="#" class="nav-logo" aria-label="Zur Startseite">
+          JK<span>.</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#ueber-mich">Über mich</a>
+          <a href="#erfahrung">Werdegang</a>
+          <a href="#skills">Skills</a>
+          <a href="#projekte">Projekte</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Light Mode aktivieren"
+          >
+            ☀
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Menü öffnen"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            ☰
+          </button>
+        </div>
       </nav>
 
       <div class="hero">
@@ -30,7 +51,7 @@
 
           <h1>Jahnghir Khalid.</h1>
 
-          <p class="hero-subtitle">Digital Business & AI</p>
+          <p class="hero-subtitle">Digital Business &amp; AI</p>
 
           <p class="hero-description">
             Die Verbindung zwischen Business, Technologie und künstlicher
@@ -38,7 +59,7 @@
           </p>
 
           <div class="hero-buttons">
-            <a class="primary-button" href="#projekte"> Meine Projekte </a>
+            <a class="primary-button" href="#projekte">Meine Projekte</a>
 
             <a
               class="linkedin-button"
@@ -78,11 +99,11 @@
           <article class="timeline-item">
             <span class="timeline-date">Seit August 2023</span>
             <h3>Berner Fachhochschule</h3>
-            <p>BSc Digital Business & AI</p>
+            <p>BSc Digital Business &amp; AI</p>
             <p>Teilzeitstudium</p>
 
             <details>
-              <summary>Vertiefung: Project Management & Agility</summary>
+              <summary>Vertiefung: Project Management &amp; Agility</summary>
 
               <ul>
                 <li>Agile Frameworks and Organizations</li>
@@ -99,10 +120,10 @@
             <span class="timeline-date">Seit Januar 2023</span>
             <h3>KPMG Zürich</h3>
             <p>Administrative Assistant</p>
-            <p>Tax & Legal – Global Mobility Services</p>
+            <p>Tax &amp; Legal – Global Mobility Services</p>
 
             <details>
-              <summary>Aufgaben & Verantwortlichkeiten</summary>
+              <summary>Aufgaben &amp; Verantwortlichkeiten</summary>
 
               <ul>
                 <li>Administrative und organisatorische Unterstützung</li>
@@ -152,7 +173,7 @@
           <div class="skill-card">
             <div class="skill-icon" aria-hidden="true">◎</div>
             <p class="skill-label">01 / BUSINESS</p>
-            <h3>Business & Management</h3>
+            <h3>Business &amp; Management</h3>
 
             <div class="skill-tags">
               <span>Projektmanagement</span>
@@ -176,7 +197,7 @@
           <div class="skill-card">
             <div class="skill-icon" aria-hidden="true">✧</div>
             <p class="skill-label">03 / INNOVATION</p>
-            <h3>Design & Innovation</h3>
+            <h3>Design &amp; Innovation</h3>
 
             <div class="skill-tags">
               <span>UX/UI Design</span>
@@ -273,6 +294,7 @@
     <footer>
       <p>© Jahnghir Khalid</p>
     </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
