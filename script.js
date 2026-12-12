@@ -4,16 +4,55 @@
 
 const contactForm = document.getElementById("contact-form");
 
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+
+function validateContactForm() {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const message = messageInput.value.trim();
+
+  nameInput.setCustomValidity(
+    name.length < 2 ? "Bitte gib deinen Namen ein (mindestens 2 Zeichen)." : "",
+  );
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  emailInput.setCustomValidity(
+    emailPattern.test(email)
+      ? ""
+      : "Bitte gib eine gültige E-Mail-Adresse ein, z. B. max@beispiel.ch.",
+  );
+
+  messageInput.setCustomValidity(
+    message.length < 10
+      ? "Bitte schreib eine Nachricht mit mindestens 10 Zeichen."
+      : "",
+  );
+
+  return { name, email, message };
+}
+
+[nameInput, emailInput, messageInput].forEach(function (input) {
+  input.addEventListener("input", function () {
+    input.setCustomValidity("");
+  });
+});
+
 contactForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const message = document.getElementById("message").value;
+  const data = validateContactForm();
 
-  const subject = "Portfolio-Anfrage von " + name;
+  if (!contactForm.reportValidity()) {
+    return;
+  }
 
-  const body = message + "\n\nFreundliche Grüsse\n" + name + "\n" + email;
+  const subject = "Portfolio-Anfrage von " + data.name;
+
+  const body =
+    data.message + "\n\nFreundliche Grüsse\n" + data.name + "\n" + data.email;
 
   window.location.href =
     "mailto:jahnghir@gmail.com?subject=" +
