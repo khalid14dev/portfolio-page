@@ -16,6 +16,7 @@
   --timeline-dot-color: #ffffff;
   --nav-background: rgba(21, 28, 51, 0.98);
   --nav-active-color: #ffffff;
+  --error-color: #f87171;
 }
 
 body.light-mode {
@@ -31,6 +32,7 @@ body.light-mode {
   --timeline-dot-color: #6d28d9;
   --nav-background: rgba(248, 250, 252, 0.98);
   --nav-active-color: #6d28d9;
+  --error-color: #b91c1c;
 }
 
 /* ========================================
@@ -963,6 +965,21 @@ nav a {
   outline-offset: 2px;
   border-color: var(--accent-color);
   box-shadow: 0 0 18px rgba(139, 92, 246, 0.2);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--error-color);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--error-color);
 }
 
 .contact-form button {

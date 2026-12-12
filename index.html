@@ -277,7 +277,7 @@
           austauschen? Ich freue mich auf deine Nachricht.
         </p>
 
-        <form id="contact-form" class="contact-form">
+        <form id="contact-form" class="contact-form" novalidate>
           <div class="contact-form-header">
             <div class="contact-icon" aria-hidden="true">✉</div>
             <h3>Schreib mir eine Nachricht</h3>
@@ -293,7 +293,9 @@
               placeholder="Max Muster"
               autocomplete="name"
               required
+              aria-describedby="name-error"
             />
+            <p class="field-error" id="name-error"></p>
           </div>
 
           <div class="form-group">
@@ -306,7 +308,9 @@
               placeholder="max@beispiel.ch"
               autocomplete="email"
               required
+              aria-describedby="email-error"
             />
+            <p class="field-error" id="email-error"></p>
           </div>
 
           <div class="form-group">
@@ -318,7 +322,9 @@
               rows="5"
               placeholder="Erzähl mir von deiner Idee ..."
               required
+              aria-describedby="message-error"
             ></textarea>
+            <p class="field-error" id="message-error"></p>
           </div>
 
           <button type="submit" class="primary-button">

@@ -34,9 +34,38 @@ function validateContactForm() {
   return { name, email, message };
 }
 
-[nameInput, emailInput, messageInput].forEach(function (input) {
-  input.addEventListener("input", function () {
-    input.setCustomValidity("");
+const fields = [
+  { input: nameInput, error: document.getElementById("name-error") },
+  { input: emailInput, error: document.getElementById("email-error") },
+  { input: messageInput, error: document.getElementById("message-error") },
+];
+
+function showFieldErrors() {
+  let firstInvalid = null;
+
+  fields.forEach(function (field) {
+    const message = field.input.validationMessage;
+
+    field.error.textContent = message;
+    field.input.setAttribute("aria-invalid", String(message !== ""));
+
+    if (message && !firstInvalid) {
+      firstInvalid = field.input;
+    }
+  });
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+  }
+
+  return firstInvalid === null;
+}
+
+fields.forEach(function (field) {
+  field.input.addEventListener("input", function () {
+    field.input.setCustomValidity("");
+    field.error.textContent = "";
+    field.input.removeAttribute("aria-invalid");
   });
 });
 
@@ -45,7 +74,7 @@ contactForm.addEventListener("submit", function (event) {
 
   const data = validateContactForm();
 
-  if (!contactForm.reportValidity()) {
+  if (!showFieldErrors()) {
     return;
   }
 
