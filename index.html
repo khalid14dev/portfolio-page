@@ -101,6 +101,22 @@
         <div class="timeline" id="timeline" aria-live="polite">
           <p class="timeline-status">Werdegang wird geladen …</p>
         </div>
+
+        <div class="career-chart">
+          <h3>Jahre pro Bereich</h3>
+          <p class="chart-note">
+            Automatisch aus den Daten des Werdegangs berechnet. Studium und
+            Berufstätigkeit laufen seit 2023 parallel.
+          </p>
+
+          <div class="chart-wrapper">
+            <canvas
+              id="career-chart"
+              role="img"
+              aria-label="Balkendiagramm: Jahre pro Bereich im Werdegang"
+            ></canvas>
+          </div>
+        </div>
       </section>
 
       <!-- Skills -->
@@ -311,6 +327,7 @@
       </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

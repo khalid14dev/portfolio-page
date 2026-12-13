@@ -432,6 +432,29 @@ nav a {
   margin-top: 30px;
 }
 
+.career-chart {
+  margin-top: 40px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--surface-color);
+}
+
+.career-chart h3 {
+  margin: 0 0 8px;
+}
+
+.chart-note {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--muted-color);
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 260px;
+}
+
 .timeline-status {
   color: var(--muted-color);
 }

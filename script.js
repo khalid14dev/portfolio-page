@@ -381,6 +381,7 @@ async function loadTimeline() {
 
     timelineContainer.replaceChildren(...items);
     addReveal(items);
+    renderCareerChart(data.timeline);
   } catch (error) {
     console.error("Werdegang konnte nicht geladen werden:", error);
 
@@ -391,7 +392,152 @@ async function loadTimeline() {
     );
 
     timelineContainer.replaceChildren(message);
+    document.querySelector(".career-chart").remove();
   }
 }
+
+// ========================================
+// 8. DIAGRAMM MIT CHART.JS
+// ========================================
+
+let careerChart = null;
+
+function monthsBetween(start, end) {
+  const today = new Date();
+  const [startYear, startMonth] = start.split("-").map(Number);
+  const [endYear, endMonth] = end
+    ? end.split("-").map(Number)
+    : [today.getFullYear(), today.getMonth() + 1];
+
+  return (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+}
+
+function calculateYearsPerCategory(timeline) {
+  const monthsPerCategory = {};
+
+  timeline.forEach(function (entry) {
+    const months = monthsBetween(entry.start, entry.end);
+
+    monthsPerCategory[entry.category] =
+      (monthsPerCategory[entry.category] || 0) + months;
+  });
+
+  return Object.entries(monthsPerCategory).map(function ([category, months]) {
+    return {
+      category: category,
+      years: Math.round((months / 12) * 10) / 10,
+    };
+  });
+}
+
+function getChartColors() {
+  const styles = getComputedStyle(document.body);
+
+  return {
+    text: styles.getPropertyValue("--text-color").trim(),
+    muted: styles.getPropertyValue("--muted-color").trim(),
+    border: styles.getPropertyValue("--border-color").trim(),
+    accent: styles.getPropertyValue("--accent-color").trim(),
+  };
+}
+
+function renderCareerChart(timeline) {
+  const canvas = document.getElementById("career-chart");
+
+  if (typeof Chart === "undefined") {
+    canvas.parentElement.replaceChildren(
+      createElement(
+        "p",
+        "timeline-status error",
+        "Das Diagramm konnte nicht geladen werden.",
+      ),
+    );
+    return;
+  }
+
+  const stats = calculateYearsPerCategory(timeline);
+  const colors = getChartColors();
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  canvas.setAttribute(
+    "aria-label",
+    "Balkendiagramm Jahre pro Bereich: " +
+      stats
+        .map(function (item) {
+          return item.category + " " + item.years + " Jahre";
+        })
+        .join(", "),
+  );
+
+  careerChart = new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: stats.map(function (item) {
+        return item.category;
+      }),
+      datasets: [
+        {
+          label: "Jahre",
+          data: stats.map(function (item) {
+            return item.years;
+          }),
+          backgroundColor: colors.accent,
+          borderRadius: 8,
+        },
+      ],
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: reduceMotion ? false : { duration: 800 },
+      plugins: {
+        legend: {
+          display: false,
+        },
+        tooltip: {
+          callbacks: {
+            label: function (context) {
+              return context.parsed.x + " Jahre";
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: { color: colors.muted },
+          grid: { color: colors.border },
+          title: { display: true, text: "Jahre", color: colors.muted },
+        },
+        y: {
+          ticks: { color: colors.text },
+          grid: { display: false },
+        },
+      },
+    },
+  });
+}
+
+function updateChartColors() {
+  if (!careerChart) {
+    return;
+  }
+
+  const colors = getChartColors();
+  const scales = careerChart.options.scales;
+
+  careerChart.data.datasets[0].backgroundColor = colors.accent;
+  scales.x.ticks.color = colors.muted;
+  scales.x.grid.color = colors.border;
+  scales.x.title.color = colors.muted;
+  scales.y.ticks.color = colors.text;
+
+  careerChart.update();
+}
+
+themeToggle.addEventListener("click", updateChartColors);
 
 loadTimeline();

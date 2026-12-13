@@ -2,8 +2,14 @@
   "timeline": [
     {
       "date": "Seit August 2023",
+      "start": "2023-08",
+      "end": null,
+      "category": "Studium",
       "title": "Berner Fachhochschule",
-      "lines": ["BSc Digital Business & AI", "Teilzeitstudium"],
+      "lines": [
+        "BSc Digital Business & AI",
+        "Teilzeitstudium"
+      ],
       "details": {
         "summary": "Vertiefung: Project Management & Agility",
         "items": [
@@ -15,8 +21,14 @@
     },
     {
       "date": "Seit Januar 2023",
+      "start": "2023-01",
+      "end": null,
+      "category": "Berufserfahrung",
       "title": "KPMG Zürich",
-      "lines": ["Administrative Assistant", "Tax & Legal – Global Mobility Services"],
+      "lines": [
+        "Administrative Assistant",
+        "Tax & Legal – Global Mobility Services"
+      ],
       "details": {
         "summary": "Aufgaben & Verantwortlichkeiten",
         "items": [
@@ -31,21 +43,40 @@
     },
     {
       "date": "Januar – November 2022",
+      "start": "2022-01",
+      "end": "2022-11",
+      "category": "Militärdienst",
       "title": "Schweizer Armee",
-      "lines": ["Durchdiener Büroordonnanz", "Kaserne Kloten"]
+      "lines": [
+        "Durchdiener Büroordonnanz",
+        "Kaserne Kloten"
+      ]
     },
     {
       "date": "August – Dezember 2021",
+      "start": "2021-08",
+      "end": "2021-12",
+      "category": "Berufserfahrung",
       "title": "KPMG Zürich",
-      "lines": ["Administrative Assistant"]
+      "lines": [
+        "Administrative Assistant"
+      ]
     },
     {
       "date": "August 2020 – Juli 2021",
+      "start": "2020-08",
+      "end": "2021-07",
+      "category": "Berufserfahrung",
       "title": "KPMG Basel",
-      "lines": ["Kaufmännisches Praktikum"]
+      "lines": [
+        "Kaufmännisches Praktikum"
+      ]
     },
     {
       "date": "August 2017 – Juli 2020",
+      "start": "2017-08",
+      "end": "2020-07",
+      "category": "Ausbildung",
       "title": "KvBL Reinach",
       "lines": [
         "Wirtschaftsmittelschule",
