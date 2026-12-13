@@ -18,6 +18,8 @@ https://khalid14dev.github.io/portfolio-page/
 - HTML5
 - CSS3
 - JavaScript
+- JSON (Inhaltsdaten des Werdegangs)
+- Chart.js 4.4.1 (über CDN eingebunden)
 - Git und GitHub
 - GitHub Pages
 
@@ -27,26 +29,34 @@ https://khalid14dev.github.io/portfolio-page/
 - Futuristic-AI-Design mit violett-blauen Farbverläufen
 - Light und Dark Mode mit localStorage
 - Animierter Hero-Bereich
-- Interaktive Timeline für Studium und Berufserfahrung
+- Interaktive Timeline für Studium und Berufserfahrung, dynamisch aus `data.json` geladen (mit Lade- und Fehlerzustand)
+- Diagramm «Jahre pro Bereich» mit Chart.js, automatisch aus den Timeline-Daten berechnet und an Light/Dark Mode angepasst
 - Bento-Grid zur Darstellung meiner Kompetenzen
 - Animierte Projektkarten
 - Scroll-Reveal-Animationen mit IntersectionObserver
 - Dynamische Navigation mit Scrollspy
 - Responsives Hamburger-Menü
-- Kontaktformular mit Formularvalidierung und Mailto-Funktion
+- Kontaktformular mit JavaScript-Validierung, Fehlermeldungen direkt unter den Feldern und Mailto-Funktion
 
 ## Projektstruktur
 
 - index.html: Struktur und Inhalte der Website
 - style.css: Gestaltung, Layout und Animationen
 - script.js: Interaktive Funktionen
+- data.json: Daten des Werdegangs (Timeline und Diagramm)
 - images/: Bildmaterial
 - README.md: Projektdokumentation
 
 ## Einsatz künstlicher Intelligenz
 
-Bei der Entwicklung dieser Portfolio-Website wurde ChatGPT
-(OpenAI) als unterstützendes Hilfsmittel eingesetzt.
+Bei der Entwicklung dieser Portfolio-Website wurden ChatGPT
+(OpenAI) und Claude (Anthropic) als unterstützende Hilfsmittel
+eingesetzt.
+
+- ChatGPT: Aufbau, Design und Grundfunktionen der Website
+- Claude: kritische Analyse der Website anhand der
+  Bewertungskriterien sowie Formularvalidierung, Laden der
+  Timeline aus `data.json` und Diagramm mit Chart.js
 
 Die KI-Unterstützung umfasste insbesondere:
 
@@ -75,6 +85,8 @@ Kenntnisse vertieft:
 - Modernes Webdesign mit CSS
 - Responsive Layouts mit Flexbox und CSS Grid
 - DOM-Manipulation mit JavaScript
+- Laden von JSON-Daten mit fetch und async/await
+- Einbindung externer Bibliotheken (Chart.js)
 - Ereignisverarbeitung und Browserspeicherung
 - Versionsverwaltung mit Git
 - KI-gestützte Webentwicklung
