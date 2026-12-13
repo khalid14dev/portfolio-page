@@ -133,12 +133,10 @@ themeToggle.addEventListener("click", function (event) {
 // 3. SCROLL-REVEAL-ANIMATIONEN
 // ========================================
 
-const revealElements = document.querySelectorAll(
-  "main section h2, .timeline-item, .skill-card, .project-card, .contact-form",
-);
+let revealObserver = null;
 
 if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
+  revealObserver = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -151,12 +149,24 @@ if ("IntersectionObserver" in window) {
       threshold: 0.1,
     },
   );
+}
 
-  revealElements.forEach(function (element) {
+function addReveal(elements) {
+  if (!revealObserver) {
+    return;
+  }
+
+  elements.forEach(function (element) {
     element.classList.add("reveal");
     revealObserver.observe(element);
   });
 }
+
+addReveal(
+  document.querySelectorAll(
+    "main section h2, .skill-card, .project-card, .contact-form",
+  ),
+);
 
 // ========================================
 // 4. DYNAMISCHE NAVIGATION
@@ -308,3 +318,80 @@ document.addEventListener("keydown", function (event) {
 mobileLayout.addEventListener("change", function () {
   setMenu(false);
 });
+
+// ========================================
+// 7. WERDEGANG AUS DATA.JSON LADEN
+// ========================================
+
+const timelineContainer = document.getElementById("timeline");
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function createTimelineItem(entry) {
+  const item = createElement("article", "timeline-item");
+
+  item.append(
+    createElement("span", "timeline-date", entry.date),
+    createElement("h3", "", entry.title),
+  );
+
+  entry.lines.forEach(function (line) {
+    item.append(createElement("p", "", line));
+  });
+
+  if (entry.details) {
+    const details = document.createElement("details");
+    const list = document.createElement("ul");
+
+    details.append(createElement("summary", "", entry.details.summary));
+
+    entry.details.items.forEach(function (text) {
+      list.append(createElement("li", "", text));
+    });
+
+    details.append(list);
+    item.append(details);
+  }
+
+  return item;
+}
+
+async function loadTimeline() {
+  try {
+    const response = await fetch("data.json");
+
+    if (!response.ok) {
+      throw new Error("HTTP-Status " + response.status);
+    }
+
+    const data = await response.json();
+    const items = data.timeline.map(createTimelineItem);
+
+    timelineContainer.replaceChildren(...items);
+    addReveal(items);
+  } catch (error) {
+    console.error("Werdegang konnte nicht geladen werden:", error);
+
+    const message = createElement(
+      "p",
+      "timeline-status error",
+      "Der Werdegang konnte nicht geladen werden. Bitte lade die Seite neu.",
+    );
+
+    timelineContainer.replaceChildren(message);
+  }
+}
+
+loadTimeline();

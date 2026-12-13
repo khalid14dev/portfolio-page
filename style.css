@@ -432,6 +432,14 @@ nav a {
   margin-top: 30px;
 }
 
+.timeline-status {
+  color: var(--muted-color);
+}
+
+.timeline-status.error {
+  color: var(--error-color);
+}
+
 .timeline-item {
   position: relative;
   background-color: var(--surface-color);

@@ -1,0 +1,56 @@
+{
+  "timeline": [
+    {
+      "date": "Seit August 2023",
+      "title": "Berner Fachhochschule",
+      "lines": ["BSc Digital Business & AI", "Teilzeitstudium"],
+      "details": {
+        "summary": "Vertiefung: Project Management & Agility",
+        "items": [
+          "Agile Frameworks and Organizations",
+          "Change and Transformation Projects",
+          "Project Management in the Area of Digitalization and Innovation"
+        ]
+      }
+    },
+    {
+      "date": "Seit Januar 2023",
+      "title": "KPMG Zürich",
+      "lines": ["Administrative Assistant", "Tax & Legal – Global Mobility Services"],
+      "details": {
+        "summary": "Aufgaben & Verantwortlichkeiten",
+        "items": [
+          "Administrative und organisatorische Unterstützung",
+          "Engagement-Setup und Dokumentation",
+          "Rechnungsstellung",
+          "Fristenkontrolle und Fristenverlängerungen",
+          "Bearbeitung von Steuerveranlagungen und Steuerrechnungen",
+          "Arbeit mit internen Technologie-Tools"
+        ]
+      }
+    },
+    {
+      "date": "Januar – November 2022",
+      "title": "Schweizer Armee",
+      "lines": ["Durchdiener Büroordonnanz", "Kaserne Kloten"]
+    },
+    {
+      "date": "August – Dezember 2021",
+      "title": "KPMG Zürich",
+      "lines": ["Administrative Assistant"]
+    },
+    {
+      "date": "August 2020 – Juli 2021",
+      "title": "KPMG Basel",
+      "lines": ["Kaufmännisches Praktikum"]
+    },
+    {
+      "date": "August 2017 – Juli 2020",
+      "title": "KvBL Reinach",
+      "lines": [
+        "Wirtschaftsmittelschule",
+        "Kaufmann EFZ und kaufmännische Berufsmaturität (2021)"
+      ]
+    }
+  ]
+}
